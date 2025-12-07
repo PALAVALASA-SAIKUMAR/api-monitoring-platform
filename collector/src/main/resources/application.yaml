@@ -1,0 +1,39 @@
+server:
+  port: 8080
+
+logging:
+  level:
+    root: INFO
+    org.springframework.data.mongodb: INFO
+
+collector:
+  alerts:
+    latencyThresholdMs: 500
+
+  mongodb:
+    logs:
+      uri: mongodb://localhost:27017/logsdb
+      database: logsdb
+    metadata:
+      uri: mongodb://localhost:27017/metadb
+      database: metadb
+
+security:
+  jwt:
+    # For assignment only – in real life never commit secrets
+    secret: "replace-with-better-secret-for-real-env-1234567890"
+    expirationSeconds: 3600
+
+auth:
+  users:
+    - username: "admin"
+      password: "admin123"
+      roles: ["ADMIN"]
+monitoring:
+  serviceName: collector
+  collectorUrl: http://localhost:8080
+  enabled: true
+  rateLimit:
+    limit: 100
+    windowSeconds: 1
+

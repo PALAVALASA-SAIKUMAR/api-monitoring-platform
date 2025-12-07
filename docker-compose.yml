@@ -1,0 +1,16 @@
+services:
+  mongo-logs:
+    image: mongo:5
+    container_name: mongo_logs
+    ports:
+      - "27017:27017"
+    environment:
+      - MONGO_INITDB_DATABASE=logsdb
+
+  mongo-metadata:
+    image: mongo:5
+    container_name: mongo_metadata
+    ports:
+      - "27018:27017"
+    environment:
+      - MONGO_INITDB_DATABASE=metadb
