@@ -1,0 +1,21 @@
+# Gradle
+.gradle/
+build/
+
+# Module builds
+collector/build/
+tracking-client/build/
+
+# Dashboard
+dashboard/.next/
+dashboard/node_modules/
+
+# IDE
+*.iml
+.idea/
+.vscode/
+out/
+
+# OS
+.DS_Store
+Thumbs.db
